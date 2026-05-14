@@ -1,0 +1,105 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 34,
+    "spacing": 4,
+
+    "modules-left": [
+        "sway/workspaces",
+        "sway/mode"
+    ],
+
+    "modules-center": [
+        "clock"
+    ],
+
+    "modules-right": [
+        "idle_inhibitor",
+        "network",
+        "bluetooth",
+        "pulseaudio",
+        "tray",
+        "custom/power"
+    ],
+
+    "sway/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "format": "{name}",
+        "persistent-workspaces": {
+            "1:󰋜": [],
+            "2:": [],
+            "3:": [],
+            "4:󰒱": [],
+            "5:󰕧": []
+        }
+    },
+
+    "sway/mode": {
+        "format": "{}",
+        "tooltip": false
+    },
+
+    "clock": {
+        "format": "󰃰  {:%H:%M}",
+        "tooltip-format": "<big>{:%A %d %B %Y}</big>\n<tt>{calendar}</tt>",
+        "format-alt": "󰃰  {:%a %d %b}"
+    },
+
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "󰛊",
+            "deactivated": "󰾪"
+        },
+        "tooltip-format": "Idle Inhibitor",
+        "tooltip-format-activated": "Screen will not sleep"
+    },
+
+    "network": {
+        "format-wifi": "󰤨 ",
+        "format-ethernet": " ",
+        "format-disconnected": "󰤭 ",
+        "tooltip-format-wifi": "󰤨 {essid}\nSignal: {signalStrength}%\nIP: {ipaddr}",
+        "tooltip-format-disconnected": "WiFi Disconnected",
+        "on-click": "gio launch /home/aed/.local/share/applications/wifi.desktop"
+    },
+
+    "bluetooth": {
+        "format": "",
+        "format-disabled": "󰂲",
+        "format-connected": "󰥠 ",
+        "tooltip-format": "Bluetooth",
+        "tooltip-format-connected": "󰥠 {device_alias}",
+        "on-click": "gio launch /home/aed/.local/share/applications/bluetouth.desktop"
+    },
+
+    "pulseaudio": {
+        "format": "{icon}",
+        "format-muted": " ",
+        "format-icons": {
+            "default": ["", " ", " "],
+            "headphone": " ",
+            "hands-free": "󰖁 ",
+            "portable": "󰕓"
+        },
+        "format-source": "{volume}%",
+        "format-source-muted": "󰝟 ",
+        "tooltip-format": "Output: {volume}%\nInput: {format_source}",
+        "tooltip-format-muted": "Output: Muted\nInput: {format_source}",
+        "on-click": "gio launch /home/aed/.local/share/applications/volume.desktop",
+        "on-scroll-up": "pulsemixer --volume +5",
+        "on-scroll-down": "pulsemixer --volume -5"
+    },
+
+    "tray": {
+        "icon-size": 14,
+        "spacing": 10
+    },
+
+    "custom/power": {
+        "format": "󰐥",
+        "tooltip": false,
+        "on-click": "~/.config/sway/scripts/power-menu.sh"
+    }
+}
